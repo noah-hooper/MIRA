@@ -26,7 +26,7 @@ In **Library → Browse proofs**, choose **Papers With Lean** and select a paper
 
 ### Browse Lean community projects
 
-In **Library → Browse proofs**, choose **Lean community projects** and select **Tao’s Analysis I**. The listing gives you two ways into the same work. **Open companion book** opens the published text, and **Open as project** brings the Lean files into the editor.
+In **Library → Browse proofs**, choose **Lean community projects** and select **Tao’s Analysis I**. **Open companion book** opens the published text, and **Open as project** brings the Lean files into the editor.
 
 ![Lean community projects in the Proof Library with Tao’s Analysis I selected and its Open companion book and Open as project actions visible.](docs/images/community-projects.png)
 
