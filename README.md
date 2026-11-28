@@ -1,36 +1,77 @@
 # MIRA
 
-MIRA is a desktop environment for writing, checking, and studying mathematics in Lean 4. Work on a local project, open a theorem from the Proof Library, or follow a proof back to the lemmas it uses.
+MIRA is a desktop IDE for writing, checking, and studying mathematical proofs in Lean 4. You can build a project on your computer, find a lemma in mathlib, or open a theorem and follow the argument back to the lines of Lean that establish it. For help with a proof, you can connect OpenAI’s ChatGPT, Google Gemini through Antigravity, or a local model through Ollama.
 
-## Explore a proof
+[Build and run MIRA](#build-and-run) · [Connect an AI assistant](#connect-an-ai-assistant)
 
-1. Open **Library → Browse proofs** to search mathlib, Papers With Lean, community projects, and Lean packages. You can also search for a public GitHub repository and add it to your library.
-2. Choose **Connections** to see a project’s module map, areas of mathematics, and import graph. A label ending in `.lean` is a source file. A label ending in `/` is a directory you can expand.
-3. In the bundled GRH editions, open **Proof Explorer** to trace dependencies or zoom from the Source map to a specific declaration. The inspector links to the Lean source.
-4. Use **Add to Notebook** to keep a line with your observations. **Blueprint** turns those notes into a mathematical explanation and keeps the links to Lean.
+## Write and check a proof
 
-The editor offers Lean’s Infoview, a project terminal, and Verso Preview for supported projects. Chat can discuss a proof or propose edits to the editor, Notebook, and Blueprint. You choose the provider and review proposed changes.
+Open **File → New project** to start a proof, or **File → Open project** to work on an existing one. Choose **Check in Lean**, then place the cursor on a proof step. Lean’s **Infoview** shows the hypotheses available at that point and the goal still to prove.
 
-## Build from source
+![The MIRA editor with a proof by induction on the left and the induction hypothesis and remaining goal in Lean’s Infoview on the right.](docs/images/lean-editor.png)
 
-Install **Python 3.11 or later**, **Node.js 22 or later with npm**, **Git**, and **Go 1.26.11 or later**. On Windows, the native window uses Microsoft Edge WebView2. Linux and macOS open the local editor in the system browser. The build supports Windows x64 and Linux and macOS on x64 or arm64.
+Here the theorem says that the first *n* odd numbers sum to *n*². At the highlighted rewrite, Lean has an induction hypothesis named `ih`. It lets us replace the sum of the first *n* odd numbers by *n*² before adding the next odd number.
 
-From the repository root, run:
+## Find a theorem in the Proof Library
+
+In **Library → Browse proofs**, select **Mathlib** and search for `irrational_sqrt`. Open `irrational_sqrt_two` to see how a general result about prime numbers proves that √2 is irrational. **Examples of use** shows where a result appears elsewhere, and **Use in editor** brings it into your own work.
+
+![The Proof Library displays mathlib’s theorem that the square root of two is irrational and its one-line Lean proof.](docs/images/proof-library.png)
+
+The library also indexes **Papers With Lean**, Lean community projects, and packages from **Reservoir**. Choose **Online repositories** to find a public GitHub project and add it to your library. Under **Books**, you can open a text such as Terence Tao’s *Analysis* in **Verso Preview** and read the exposition beside its Lean source.
+
+## Follow a theorem through a project
+
+In **Connections**, choose **Readable** under **Riemann Hypothesis**. It is one of two editions of a Lean project about the zeros of the Riemann zeta function and Dirichlet L-functions. The generalized Riemann hypothesis (GRH) for Dirichlet L-functions says that every nontrivial zero has real part ½. MIRA includes the Lean source and an index of which results use which others, so you can explore either edition without compiling the whole project. [Upstream Lean project](https://github.com/lsernau/grh-lean)
+
+The **Module map** groups the readable edition’s 803 Lean files by directory. Each rectangle is a file. Its area reflects the file’s size, and its color indicates its mathematical field. Open a directory for a closer look, or choose **Areas of mathematics** for a breakdown by field.
+
+![Connections overview for the Riemann Hypothesis project, above a module map colored by mathematical field.](docs/images/module-map.png)
+
+To see which parts of the project depend on one another, open **Connection Graph**. Expand `Lib/` and `New/` to see their directories. Select the arrow from `Spanning/` to `DiscreteSeries/` to see which Lean files account for that connection.
+
+![The Riemann Hypothesis Connection Graph with Lib and New expanded. Arrows run from each file or directory to the one it imports.](docs/images/connection-graph.png)
+
+To follow one argument, open **Proof explorer** and choose `riemannHypothesis` from **Final theorems**. In **Dependencies**, the two arrows into the theorem correspond to the two names on line 5 of `Main.lean`. Select `New.grh` to read its statement and trace its own dependencies. **Source map** locates declarations in their files, and **Hierarchy** lets you zoom out to see how a branch fits into the larger proof.
+
+![The Proof explorer shows New.grh and New.zeta_zeros_on_line feeding into riemannHypothesis, beside the line of Lean that uses both.](docs/images/proof-explorer.png)
+
+Choose **Add to Notebook** to write about a step beside the proof and keep a link back to its source. When you have an argument you want someone else to follow, use **Add to Blueprint** to carry a note and its references into a proof sketch.
+
+## Connect an AI assistant
+
+Open **Settings → Assistant → Answer source** and choose a connection.
+
+| Answer source | How to connect |
+| --- | --- |
+| **ChatGPT** (OpenAI) | Select **Continue with ChatGPT**, sign in with an eligible ChatGPT account, then choose an available model. |
+| **Gemini (Google Antigravity)** | Select **Connect with Google** and sign in with your personal Google account. If the Antigravity CLI is missing, select **Install Antigravity CLI**, reopen MIRA, and connect. |
+| **Local model (Ollama)** | Start Ollama on your computer and download a chat model. Select **Refresh connection** in MIRA, then choose the installed model. |
+
+With the induction proof open, try asking *“Where does this proof use the induction hypothesis?”* To keep the explanation, choose a Notebook entry as the writing destination and ask Chat to add it. You can review proposed changes to Lean code, Notebook, or Blueprint before applying them. Cloud requests can include conversation history and relevant project excerpts. The Ollama option runs the model on your computer. [Security and privacy](SECURITY.md)
+
+## Build and run
+
+Install **Python 3.11+**, **Node.js 22+ with npm**, **Git**, and **Go 1.26.11+**. From the repository root, run the following command (use `python3` if needed).
 
 ```sh
 python build.py
 ```
 
-On systems that name Python 3 `python3`, use `python3 build.py`. The build prepares the proof data, tests the editor, compiles MIRA, and puts the application, Lean launcher, pinned mathlib sources, and notices in `dist/MIRA/`. Open `MIRA.exe` on Windows or `./dist/MIRA/MIRA` on Linux and macOS. Keep the `tools` directory beside the executable.
+| Platform | Launch after the build |
+| --- | --- |
+| Windows x64 | Open `dist/MIRA/MIRA.exe`. The desktop window uses Microsoft Edge WebView2. |
+| Linux or macOS, x64 or arm64 | Run `./dist/MIRA/MIRA`. The local editor opens in your default browser. |
 
-For the complete Go test suite, run `python build.py --test`. Some integration tests use an installed Lean toolchain or an explicitly supplied test project.
+Keep the `tools` directory beside the executable. The first build downloads dependencies, mathlib sources, and both editions of the example project, and verifies the proof data against pinned SHA-256 digests. Later builds reuse the cache in `.build/`. Use `--cache PATH` to choose another location or `--offline` once the build, Go, and npm caches are populated. To include the full Go test suite, run `python build.py --test`. Some integration tests use an installed Lean toolchain or a supplied test project.
 
-The first build downloads public dependencies and two GRH explorer editions. Their source maps contain 1,597 files. The build verifies the published data against pinned SHA-256 digests and caches it in `.build/`. Later builds reuse those downloads. Use `--cache PATH` to choose a cache or `--offline` after populating the build, Go, and npm caches. Lean can download additional toolchains and packages when you check your own projects.
+## Acknowledgments
 
-## Privacy and security
+The visual design of the **Connections** tab draws on **Pengo Wray**’s Riemann Hypothesis treemap and import graph, and **Andrew V. Sutherland**’s GRH proof explorer. Sutherland’s explorer also provides the dependency indexes, source locations, and graph layouts that MIRA uses for the two Riemann Hypothesis editions. [Pengo Wray’s visualization](https://pengowray.github.io/riemann-zeta-proof-visualizer/) · [Andrew V. Sutherland’s proof explorer](https://math.mit.edu/~drew/grhexplorer/)
 
-Editing, proof navigation, and notes run on your computer. Asking a cloud assistant can send your question, conversation, and relevant project excerpts to that provider. MIRA’s Ollama integration uses downloaded models through the local Ollama service. The security guide describes data storage, network use, and the project trust boundary. [Security and privacy](SECURITY.md)
+**Numberphile**’s mathematics videos inspired the creation of MIRA. [Numberphile](https://www.numberphile.com/)
 
 ## License
 
-MIRA’s original code is available under Apache License 2.0. Upstream Lean projects, proof data, fonts, and libraries retain their own terms and credits. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+MIRA’s original code is licensed under Apache 2.0. Upstream Lean projects, proof data, fonts, and libraries retain their respective licenses and credits. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
