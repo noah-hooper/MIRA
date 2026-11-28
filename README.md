@@ -1,6 +1,6 @@
 # MIRA
 
-MIRA is a desktop IDE for writing, checking, and studying mathematical proofs in Lean 4. You can build a project on your computer, find a lemma in mathlib, or open a theorem and follow the argument back to the lines of Lean that establish it. For help with a proof, you can connect OpenAI’s ChatGPT, Google Gemini through Antigravity, or a local model through Ollama.
+MIRA is a desktop IDE for writing, checking, and studying mathematical proofs in Lean 4. You can build a project on your computer, find a lemma in mathlib, or open a theorem or project and follow the lean architecture. For help with a proof, you can connect OpenAI’s ChatGPT, Google Gemini through Antigravity, or a local model through Ollama.
 
 [Build and run MIRA](#build-and-run) · [Connect an AI assistant](#connect-an-ai-assistant)
 
