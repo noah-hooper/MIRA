@@ -18,19 +18,31 @@ In **Library → Browse proofs**, select **Mathlib** and search for `irrational_
 
 ![The Proof Library displays mathlib’s theorem that the square root of two is irrational and its one-line Lean proof.](docs/images/proof-library.png)
 
+### Browse Papers With Lean
+
+In **Library → Browse proofs**, choose **Papers With Lean** and select a paper. **Paper** opens the article, **Author’s source** opens the authors’ repository, and **Read proof** lets you explore the formalization in MIRA.
+
+![Papers With Lean results with Maria Teresa Arias’s paper on cellular automata selected. The detail pane shows the author, subject tags, article, and Lean source.](docs/images/papers-with-lean.png)
+
 ### Browse Lean community projects
 
 In **Library → Browse proofs**, choose **Lean community projects** and select **Tao’s Analysis I**. The listing gives you two ways into the same work. **Open companion book** opens the published text, and **Open as project** brings the Lean files into the editor.
 
 ![Lean community projects in the Proof Library with Tao’s Analysis I selected and its Open companion book and Open as project actions visible.](docs/images/community-projects.png)
 
+### Browse books and blueprints
+
+Open **Library → Books** to find companion texts, mathlib documentation, and project blueprints. Choose **Open in Verso Preview** beside **Analysis** to read the Lean companion to Terence Tao’s *Analysis I*. The same tab includes *Mathematics in Lean* and the blueprint for *Fermat’s Last Theorem*.
+
+![The Books tab lists mathlib documentation, Mathematics in Lean, Tao’s Analysis, and the Fermat’s Last Theorem blueprint, each with an Open in Verso Preview button.](docs/images/library-books.png)
+
 ### Read the Peano axioms beside the Lean code
 
-Choose **Open as project**, open `Analysis/Section_2_1.lean`, and select **Verso Preview**. For the side-by-side layout, set **Settings → Appearance → Proof tools** to **Right of the editor**. Section 2.1 of Terence Tao’s *Analysis I* introduces the Peano axioms. In the companion’s Lean source, you can see exactly how `zero` and the successor operation `succ` construct the chapter’s natural numbers. [Companion chapter](https://teorth.github.io/analysis/Analysis/Section_2_1/) · [Lean source](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
+To read the source alongside the book, return to **Tao’s Analysis I** under **Lean community projects** and choose **Open as project**. Open `Analysis/Section_2_1.lean` and select **Verso Preview**. For the side-by-side layout, set **Settings → Appearance → Proof tools** to **Right of the editor**. Section 2.1 introduces the Peano axioms. In the companion’s Lean source, you can see exactly how `zero` and the successor operation `succ` construct the chapter’s natural numbers. [Companion chapter](https://teorth.github.io/analysis/Analysis/Section_2_1/) · [Lean source](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
 
 ![Section_2_1.lean open at the definition of the natural numbers on the left, with the matching Peano Axioms chapter open in Verso Preview on the right.](docs/images/tao-peano.png)
 
-The library also indexes **Papers With Lean** and packages from **Reservoir**. Choose **Online repositories** to add a public GitHub project to your library, or browse other companion texts under **Books**.
+Under **Browse proofs**, choose **Lean packages (Reservoir)** to find reusable Lean packages or **Online repositories** to add a public GitHub project to your library.
 
 ## Follow a theorem through a project
 
