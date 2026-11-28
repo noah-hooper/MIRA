@@ -18,7 +18,19 @@ In **Library → Browse proofs**, select **Mathlib** and search for `irrational_
 
 ![The Proof Library displays mathlib’s theorem that the square root of two is irrational and its one-line Lean proof.](docs/images/proof-library.png)
 
-The library also indexes **Papers With Lean**, Lean community projects, and packages from **Reservoir**. Choose **Online repositories** to find a public GitHub project and add it to your library. Under **Books**, you can open a text such as Terence Tao’s *Analysis* in **Verso Preview** and read the exposition beside its Lean source.
+### Browse Lean community projects
+
+In **Library → Browse proofs**, choose **Lean community projects** and select **Tao’s Analysis I**. The listing gives you two ways into the same work. **Open companion book** opens the published text, and **Open as project** brings the Lean files into the editor.
+
+![Lean community projects in the Proof Library with Tao’s Analysis I selected and its Open companion book and Open as project actions visible.](docs/images/community-projects.png)
+
+### Read the Peano axioms beside the Lean code
+
+Choose **Open as project**, open `Analysis/Section_2_1.lean`, and select **Verso Preview**. For the side-by-side layout, set **Settings → Appearance → Proof tools** to **Right of the editor**. Section 2.1 of Terence Tao’s *Analysis I* introduces the Peano axioms. In the companion’s Lean source, you can see exactly how `zero` and the successor operation `succ` construct the chapter’s natural numbers. [Companion chapter](https://teorth.github.io/analysis/Analysis/Section_2_1/) · [Lean source](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
+
+![Section_2_1.lean open at the definition of the natural numbers on the left, with the matching Peano Axioms chapter open in Verso Preview on the right.](docs/images/tao-peano.png)
+
+The library also indexes **Papers With Lean** and packages from **Reservoir**. Choose **Online repositories** to add a public GitHub project to your library, or browse other companion texts under **Books**.
 
 ## Follow a theorem through a project
 
@@ -32,9 +44,15 @@ To see which parts of the project depend on one another, open **Connection Graph
 
 ![The Riemann Hypothesis Connection Graph with Lib and New expanded. Arrows run from each file or directory to the one it imports.](docs/images/connection-graph.png)
 
-To follow one argument, open **Proof explorer** and choose `riemannHypothesis` from **Final theorems**. In **Dependencies**, the two arrows into the theorem correspond to the two names on line 5 of `Main.lean`. Select `New.grh` to read its statement and trace its own dependencies. **Source map** locates declarations in their files, and **Hierarchy** lets you zoom out to see how a branch fits into the larger proof.
+### Trace a lemma in the Proof Explorer
 
-![The Proof explorer shows New.grh and New.zeta_zeros_on_line feeding into riemannHypothesis, beside the line of Lean that uses both.](docs/images/proof-explorer.png)
+Open **Proof explorer → Source map** and search for `New.Exchange.seesaw_periods`. Select the lemma to see its Lean statement on line 653 of `src/Lib/Weil/Seesaw.lean`. With the map focused, press **Home** to see where its connections fall across the project. Blue paths mark the lemma’s prerequisites and orange paths mark the results that use it.
+
+![Zoomed-out Source map for New.Exchange.seesaw_periods with connections spanning several directories and its declaration highlighted on line 653 in the inspector.](docs/images/proof-source-map.png)
+
+Switch to **Hierarchy** and choose **Parent graph**. The same lemma stays selected while the graph shows how its branch fits into the proof of `New.Data.exists_transfersPeriods_of_turn`. Zoom into a box to follow that part of the argument.
+
+![Hierarchy view with the branch containing New.Exchange.seesaw_periods nested inside the argument for New.Data.exists_transfersPeriods_of_turn. The inspector shows the same Lean declaration.](docs/images/proof-hierarchy.png)
 
 Choose **Add to Notebook** to write about a step beside the proof and keep a link back to its source. When you have an argument you want someone else to follow, use **Add to Blueprint** to carry a note and its references into a proof sketch.
 
@@ -74,4 +92,3 @@ The visual design of the **Connections** tab draws on **Pengo Wray**’s Riemann
 ## License
 
 MIRA’s original code is licensed under Apache 2.0. Upstream Lean projects, proof data, fonts, and libraries retain their respective licenses and credits. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
-
