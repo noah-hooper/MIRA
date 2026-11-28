@@ -1,0 +1,15 @@
+[
+  {
+    "sha256": "05df895f198ad61db289543188419d7f3ea398a166ab6c4b844ec6694e1a8408",
+    "accepted": true
+  },
+  {
+    "sha256": "7b0b5ce637ad1dc7255a2a01517950d08a534166ca74dc160f8f9546e7cf68b5",
+    "accepted": true
+  },
+  {
+    "sha256": "67a4a51ca999722fe77a85c37bcdd9e2428f7d14d5439954b5d7125c58797a89",
+    "accepted": false,
+    "diagnostics": "Type mismatch\n  True.intro\nhas type\n  True\nbut is expected to have type\n  discrim (normSq x) (2 * ‖⟪x, y⟫‖) (normSq y) ≤ 0"
+  }
+]

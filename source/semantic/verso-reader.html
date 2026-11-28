@@ -1,0 +1,30 @@
+<style>
+body:has(.with-toc) { --verso-header-height:0px; --verso-toc-effective-width:0px; overflow-x:hidden }
+body:has(.with-toc)>header, body:has(.with-toc)>label, .with-toc>nav, .toc-backdrop, .with-toc section:has(>.section-toc){display:none!important}
+body .with-toc, body .with-toc main {display:block; margin:0!important; padding:0; width:100%; max-width:none}
+body .with-toc .content-wrapper {box-sizing:border-box; width:100%; max-width:1100px; margin:0 auto; padding:clamp(14px,2.4vw,24px)}
+.with-toc .titlepage h1 {font-size:clamp(1.5rem,4vw,2rem); line-height:1.15; margin:.15em 0 .65em}
+.with-toc main :is(pre,code.block,.katex-display) {max-width:100%;overflow-x:auto}
+body .with-toc main :is(.content-wrapper>section,.titlepage) {width:100%; max-width:none; margin-inline:0}
+body .with-toc .toc-resize-handle {display:none}
+body .with-toc .verso-row>.diagram {min-width:0; max-width:100%}
+body .with-toc .diagram svg {display:block; width:100%; height:auto}
+@media(min-width:460px) {
+  body .with-toc .verso-row:has(>.diagram):not(:has(>:not(.diagram))) {flex-wrap:nowrap!important}
+}
+</style>
+<script>
+(() => {
+  if (parent === window) return;
+  addEventListener("DOMContentLoaded",()=>parent.postMessage({miraReaderReady:true},"*"),{once:true});
+  document.addEventListener("click",e=>{
+    const a=e.target.closest?.("a[href]");if(!a)return;
+    const hash=a.getAttribute("href");if(/^#mira-lemma-[\w-]+\.[\w-]+$/.test(hash)){
+      e.preventDefault();parent.postMessage({miraOutlineRef:hash},"*");
+    }
+  });
+  let queued=false;
+  addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;parent.postMessage({miraReaderY:scrollY},"*")})}}, {passive:true});
+  addEventListener("message",e=>{if(e.source===parent && Number.isFinite(e.data?.miraRestoreY))scrollTo(0,e.data.miraRestoreY)});
+})();
+</script>

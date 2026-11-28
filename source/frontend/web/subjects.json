@@ -1,0 +1,342 @@
+[
+  {
+    "id": "algebra",
+    "label": "Algebra",
+    "terms": "algebra linearalgebra algebraic group grouptheory ring ringtheory fieldtheory monoid semiring polynomial module homomorphism galois abelian semigroup subgroup submonoid submodule ideal quotient rings fields representationtheory matrix matrices tensor",
+    "children": [
+      {
+        "id": "groups",
+        "label": "Groups & representations",
+        "terms": "group grouptheory subgroup monoid sylow representation representationtheory liealgebra liegroup"
+      },
+      {
+        "id": "rings",
+        "label": "Rings & fields",
+        "terms": "ring ringtheory semiring fieldtheory field galois ideal polynomial localization"
+      },
+      {
+        "id": "linear",
+        "label": "Linear & multilinear algebra",
+        "terms": "linearalgebra linearmap matrix matrices tensor module basis bilinear multilinear eigenvalue"
+      },
+      {
+        "id": "homological",
+        "label": "Homological algebra",
+        "terms": "homologicalalgebra homological chaincomplex exactsequence derivedcategory extgroup"
+      }
+    ]
+  },
+  {
+    "id": "analysis",
+    "label": "Analysis",
+    "terms": "analysis calculus functional derivative differentiable integral integration measure measuretheory normed metric fourier differentiability convex dynamics dynamical series banach hilbert asymptotics measurable convergence integrable sequences numerical approximation differentialequations ode pde laplace",
+    "children": [
+      {
+        "id": "real",
+        "label": "Real analysis & calculus",
+        "terms": "realanalysis calculus derivative deriv differentiable contdiff meanvalue integralcalculus"
+      },
+      {
+        "id": "complex",
+        "label": "Complex analysis",
+        "terms": "complexanalysis holomorphic meromorphic analyticcontinuation cauchyintegral complex"
+      },
+      {
+        "id": "functional",
+        "label": "Functional analysis",
+        "terms": "functionalanalysis normed banach hilbert innerproductspace operatornorm banachspace"
+      },
+      {
+        "id": "harmonic",
+        "label": "Fourier & harmonic analysis",
+        "terms": "fourier harmonicanalysis fouriertransform harmonic poissonkernel"
+      },
+      {
+        "id": "measure",
+        "label": "Measure & integration",
+        "terms": "measuretheory measure integral integrable measurable lebesgue integration bochner"
+      },
+      {
+        "id": "diffeq",
+        "label": "Differential equations",
+        "terms": "ode pde differentialequations differentialequation laplacian heatkernel"
+      }
+    ]
+  },
+  {
+    "id": "geometry",
+    "label": "Geometry",
+    "terms": "geometry geometric algebraicgeometry euclidean affine manifold manifolds polytope curvature convex elliptic riemannian pythagoras",
+    "children": [
+      {
+        "id": "alggeo",
+        "label": "Algebraic geometry",
+        "terms": "algebraicgeometry scheme schemes variety varieties specmorphism ellipticcurve"
+      },
+      {
+        "id": "diffgeo",
+        "label": "Differential geometry",
+        "terms": "manifold manifolds curvature riemannian tangentbundle differentialgeometry"
+      },
+      {
+        "id": "euclid",
+        "label": "Euclidean & affine geometry",
+        "terms": "euclidean affinegeometry affine simplex pythagoras"
+      },
+      {
+        "id": "convex",
+        "label": "Convex & discrete geometry",
+        "terms": "convex polytope convexhull polyhedron"
+      }
+    ]
+  },
+  {
+    "id": "topology",
+    "label": "Topology",
+    "terms": "topology topological algebraictopology homotopy homology cohomology compactness compact hausdorff sheaf manifold manifolds",
+    "children": [
+      {
+        "id": "general",
+        "label": "General topology",
+        "terms": "topologicalspace topological compact compactness hausdorff neighborhood neighbourhood"
+      },
+      {
+        "id": "algtop",
+        "label": "Algebraic topology",
+        "terms": "algebraictopology homotopy homology cohomology fundamentalgroup simplicial"
+      },
+      {
+        "id": "metric",
+        "label": "Metric & uniform spaces",
+        "terms": "metric metricspace uniformspace emetric pseudometric uniformity"
+      }
+    ]
+  },
+  {
+    "id": "number",
+    "label": "Number theory",
+    "terms": "numbertheory number-theory prime primes primality fermat diophantine modular congruence arithmetic divisibility gcd lcm totient padic",
+    "children": [
+      {
+        "id": "analyticnt",
+        "label": "Analytic number theory",
+        "terms": "riemannzeta zeta lseries lfunction dirichletcharacter dirichlet eisenstein primecounting vonmangoldt"
+      },
+      {
+        "id": "algebraicnt",
+        "label": "Algebraic number theory",
+        "terms": "numberfield numberfields padic localfield ramification classnumber dedekind"
+      },
+      {
+        "id": "elementary",
+        "label": "Elementary number theory",
+        "terms": "prime primes primality gcd lcm coprime totient divisibility congruence zmod"
+      },
+      {
+        "id": "dioph",
+        "label": "Diophantine equations",
+        "terms": "diophantine fermat pell mordell ellipticcurve"
+      },
+      {
+        "id": "modforms",
+        "label": "Modular & automorphic forms",
+        "terms": "modularforms modularform automorphic automorphicform cuspform eisenstein hecke"
+      }
+    ]
+  },
+  {
+    "id": "combinatorics",
+    "label": "Combinatorics",
+    "terms": "combinatorics combinatorial graph graphs simplegraph digraph hypergraph hypercube sensitivity matroid ramsey partition permutations coloring pigeonhole hamming extremal matroids enumeration finite-set finite-sets multisets factorial binomial",
+    "children": [
+      {
+        "id": "graph",
+        "label": "Graph theory",
+        "terms": "simplegraph graph digraph quiver hypergraph coloring ramsey"
+      },
+      {
+        "id": "enumeration",
+        "label": "Enumerative combinatorics",
+        "terms": "enumeration binomial catalan stirling partition permutation permutations factorial"
+      },
+      {
+        "id": "extremal",
+        "label": "Extremal & additive combinatorics",
+        "terms": "extremal szemeredi ramsey sumset additivecombinatorics"
+      }
+    ]
+  },
+  {
+    "id": "probability",
+    "label": "Probability & statistics",
+    "terms": "probability probabilitytheory probabilistic random stochastic statistics statistical martingale gaussian bayes bayesian distribution markov entropy",
+    "children": [
+      {
+        "id": "prob",
+        "label": "Probability theory",
+        "terms": "probability probabilitytheory independfun gaussian randomvariable expectation"
+      },
+      {
+        "id": "stoch",
+        "label": "Stochastic processes",
+        "terms": "stochastic martingale brownian markov filtration"
+      },
+      {
+        "id": "stats",
+        "label": "Statistics & inference",
+        "terms": "statistics statistical estimator likelihood bayesian variance covariance"
+      }
+    ]
+  },
+  {
+    "id": "logic",
+    "label": "Logic & set theory",
+    "terms": "logic logical settheory set-theory modeltheory ordinal cardinal ordinals cardinals countable setoid forcing propositional predicate quantifier computability type-theory demorgan",
+    "children": [
+      {
+        "id": "sets",
+        "label": "Set theory",
+        "terms": "settheory setlike ordinal cardinal forcing ordinals cardinals"
+      },
+      {
+        "id": "model",
+        "label": "Model theory & logic",
+        "terms": "modeltheory firstorder propositional predicate satisfiability"
+      },
+      {
+        "id": "types",
+        "label": "Type theory",
+        "terms": "typetheory dependenttype lambda lambdacalculus universelevel"
+      }
+    ]
+  },
+  {
+    "id": "category",
+    "label": "Category theory",
+    "terms": "categorytheory category-theory categorical functor functors adjunction monoidal topos limits yoneda",
+    "children": [
+      {
+        "id": "basiccat",
+        "label": "Categories & functors",
+        "terms": "categorytheory functor adjunction yoneda naturaltransformation"
+      },
+      {
+        "id": "catlimits",
+        "label": "Limits & colimits",
+        "terms": "limits colimits pullback pushout equalizer"
+      },
+      {
+        "id": "higher",
+        "label": "Higher & monoidal categories",
+        "terms": "monoidal bicategory enrichedcategory twocategory"
+      }
+    ]
+  },
+  {
+    "id": "order",
+    "label": "Order theory",
+    "terms": "order ordertheory poset lattice semilattice preorder partialorder wellfounded galoisconnection orderedset",
+    "children": [
+      {
+        "id": "lattice",
+        "label": "Lattices & ordered sets",
+        "terms": "lattice semilattice completebooleanalgebra partialorder poset"
+      },
+      {
+        "id": "ordermap",
+        "label": "Order maps & fixed points",
+        "terms": "galoisconnection orderhom orderiso fixedpoint"
+      }
+    ]
+  },
+  {
+    "id": "computing",
+    "label": "Computer science",
+    "terms": "computability computation algorithm algorithms complexity coding cryptography informationtheory automata verification sorting mergesort data-structures ml-theory theorem-proving-ml tooling tactic-automation autoformalization ai-agents benchmarking turing computable",
+    "children": [
+      {
+        "id": "algorithms",
+        "label": "Algorithms & data structures",
+        "terms": "algorithm algorithms complexity datastructures hashmap treemap sorting mergesort list bitvec array"
+      },
+      {
+        "id": "formal",
+        "label": "Formal languages & verification",
+        "terms": "automata dfa nfa turing computability verification formallanguage"
+      },
+      {
+        "id": "leanmeta",
+        "label": "Lean metaprogramming",
+        "terms": "metaprogramming elaboration tactic tactics syntax"
+      }
+    ]
+  },
+  {
+    "id": "physics",
+    "label": "Mathematical physics",
+    "terms": "physics quantum relativity thermodynamics hamiltonian lagrangian schrodinger mechanics spacetime maxwell boltzmann",
+    "children": [
+      {
+        "id": "quantum",
+        "label": "Quantum theory",
+        "terms": "quantum schrodinger schrodingerequation"
+      },
+      {
+        "id": "classical",
+        "label": "Classical & statistical mechanics",
+        "terms": "hamiltonian lagrangian mechanics thermodynamics boltzmann"
+      }
+    ]
+  },
+  {
+    "id": "dynamics",
+    "label": "Dynamical systems",
+    "terms": "dynamics dynamical ergodic flow orbit poincare poincaré",
+    "children": [
+      {
+        "id": "ergodic",
+        "label": "Ergodic theory",
+        "terms": "ergodic ergodicity measurepreserving"
+      },
+      {
+        "id": "systems",
+        "label": "Flows & iteration",
+        "terms": "dynamical iteration periodicorbit poincare flow"
+      }
+    ]
+  },
+  {
+    "id": "applied",
+    "label": "Applied & computational mathematics",
+    "terms": "numerical optimization optimisation approximation discretization interpolation",
+    "children": [
+      {
+        "id": "opt",
+        "label": "Optimization",
+        "terms": "optimization optimisation minimize minimizer gradientdescent linearprogramming"
+      },
+      {
+        "id": "numerics",
+        "label": "Numerical analysis",
+        "terms": "numerical interpolation discretization quadrature approximation"
+      }
+    ]
+  },
+  {
+    "id": "information",
+    "label": "Information & coding theory",
+    "terms": "informationtheory codingtheory codeword entropy hamming compression",
+    "children": [
+      {
+        "id": "coding",
+        "label": "Coding & error correction",
+        "terms": "coding codingtheory hamming codeword reedsolomon"
+      },
+      {
+        "id": "entropy",
+        "label": "Entropy & information",
+        "terms": "entropy mutualinformation informationtheory compression"
+      }
+    ]
+  }
+]

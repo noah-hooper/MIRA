@@ -1,0 +1,1 @@
+Lean Infoview 0.15.0 by the Lean FRO and contributors, distributed under Apache-2.0. Source: https://github.com/leanprover/vscode-lean4 . The standalone distribution includes React, ReactDOM, es-module-shims and VS Code Codicons. Embedded copyright notices are retained.

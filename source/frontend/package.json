@@ -1,0 +1,24 @@
+{
+  "name": "mira-desktop",
+  "version": "0.36.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/verify-content.mjs && node --test scripts/workbench.test.mjs scripts/library-editing.test.mjs scripts/grh-model.test.mjs scripts/writing.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/language": "^6.11.3",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.2",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.1",
+    "@lezer/highlight": "^1.2.1",
+    "diff": "^8.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

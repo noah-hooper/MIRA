@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-palette="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9"><meta name="referrer" content="no-referrer">
+  <title>MIЯA · Lean workspace</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/vendor/xterm/xterm.css"><link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/katex/katex.min.js"></script><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand" aria-label="MIRA"><img class="brand-mark" src="/icon.png" alt="" width="27" height="27"><span class="wordmark" aria-hidden="true">MI<span>R</span>A</span></div>
+    <nav class="file-menu" aria-label="Files">
+      <details id="open-menu" name="workspace-menu"><summary>File <i data-icon="down"></i></summary><div class="open-options">
+        <button id="new-file"><i data-icon="newFile"></i>New file…</button>
+        <button id="open-file"><i data-icon="file"></i>Open file…</button>
+        <hr><button id="new-project"><i data-icon="newFolder"></i>New project…</button>
+        <button id="open-project"><i data-icon="folder"></i>Open project…</button>
+        <button id="menu-starter">Library starter project</button>
+        <hr><button id="bookmark-file">Bookmark this location…</button><button id="open-bookmarks">Bookmarks…</button>
+      </div></details>
+      <details id="tools-menu" name="workspace-menu"><summary>Tools <i data-icon="down"></i></summary><div class="open-options">
+        <button id="project-terminal" aria-controls="terminal-panel" aria-expanded="false">Project terminal <kbd>Ctrl+`</kbd></button>
+        <hr><button id="find-proof">Find a theorem…</button><button id="menu-books">Books and documentation</button><button id="menu-recording">Open Infoview recording…</button>
+        <hr><span class="menu-group">Help</span><button id="open-reference">Lean reference <kbd>F1</kbd></button>
+      </div></details>
+      <button id="toggle-project" class="tool" aria-controls="project-pane" aria-expanded="false" aria-label="Project files" title="Toggle project files"><i data-icon="folder"></i><span>Files</span></button>
+      <button id="atlas-open" class="tool" aria-controls="atlas" aria-pressed="false">Connections</button><button id="library-open" class="tool">Library</button><button id="open-notebook" class="tool" aria-controls="notebook">Notebook</button><button id="open-blueprint" class="tool" aria-controls="blueprint-panel" aria-pressed="false">Blueprint</button><button id="global-chat" class="tool" aria-controls="chat-dock" aria-expanded="false">Chat</button>
+    </nav>
+    <div class="edit-tools" role="group" aria-label="Editor actions">
+      <button id="save-file" class="tool" title="Save file (Ctrl or Command + S)" aria-label="Save" hidden><i data-icon="save"></i><span>Save</span></button>
+      <button id="undo" class="tool" title="Undo (Ctrl or Command + Z)" aria-label="Undo" disabled><i data-icon="undo"></i><span>Undo</span></button>
+      <button id="redo" class="tool" title="Redo (Ctrl or Command + Shift + Z)" aria-label="Redo" disabled><i data-icon="redo"></i><span>Redo</span></button>
+      <button id="changes" class="tool" aria-controls="changes-pane" aria-label="Review changes" title="Review changes"><i data-icon="diff"></i><span>Changes</span><span class="count" id="change-count">0</span></button>
+      <button id="stop-check" class="tool" type="button" hidden>Stop</button><button id="check" class="check-button" title="Check the active draft with Lean">Check in Lean</button>
+    </div>
+    <button id="settings-open" class="settings-link" title="Settings" aria-label="Settings"><i data-icon="settings"></i><span>Settings</span></button>
+  </header>
+  <div id="writing-layout">
+  <div id="work-area"><main class="shell">
+    <section id="starter-welcome" hidden aria-label="Library starter project"><span><strong>Library starter project</strong> Open a Lean file with Mathlib, Verso, CSLib, and their supporting libraries.</span><button type="button" id="open-starter">Open starter</button><button type="button" id="dismiss-starter" aria-label="Dismiss starter project">Dismiss</button></section>
+    <div class="workspace" id="workspace" data-dock="bottom">
+      <aside id="project-pane" class="panel project-pane" aria-label="Project explorer" hidden>
+        <header class="pane-head"><i data-icon="folder"></i><strong id="folder-name">Project</strong><button id="close-project" class="icon-button" aria-label="Close project sidebar">×</button></header>
+        <div class="project-scroll">
+          <p id="folder-note" class="subtle"></p>
+          <section id="project-files">
+            <div class="file-views" role="group" aria-label="Project view"><button id="view-files" aria-pressed="true">Files</button><button id="view-contents" aria-pressed="false">Contents</button></div>
+            <nav id="file-tree" aria-label="Project files"></nav>
+            <div id="project-contents" hidden><input id="content-query" type="search" aria-label="Search project contents" placeholder="Title, theorem or number…" autocomplete="off"><details class="contents-subjects"><summary>Math subject <span id="subject-active">All</span></summary><div class="subject-tabs" id="content-subjects" role="group" aria-label="Filter project files by math subject"></div></details><div id="content-results" aria-label="Project contents"></div><small id="content-status" role="status"></small><button id="content-more" type="button" hidden>More results</button></div>
+          </section>
+          <details id="libraries"><summary>Libraries</summary><p id="folder-version" class="subtle"></p><ul id="library-list"></ul>
+            <div class="actions"><button id="prepare-project">Prepare project</button><button id="show-add">Add library</button><button id="package-locations">Package locations</button></div>
+          </details>
+          <dialog id="project-action"><form method="dialog"><h2 id="project-action-title">Prepare project</h2><p id="project-action-detail"></p>
+            <div id="library-fields" hidden><label>Package name<input id="pkg-name" autocomplete="off"></label><label>Git repository (HTTPS)<input id="pkg-url" type="url"></label><label>Tag or commit (optional)<input id="pkg-rev"></label></div>
+            <div class="actions"><button id="dismiss-project" type="button">Cancel</button><button id="run-project" class="primary" type="submit">Prepare</button></div>
+          </form></dialog>
+          <div id="project-progress" hidden><strong id="build-phase" role="status"></strong><details><summary>Build output</summary><pre id="build-log"></pre></details><button id="cancel-build">Cancel build</button></div>
+        </div>
+      </aside>
+      <div id="resize-project" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize project pane" aria-controls="project-pane" tabindex="0"></div>
+      <section class="panel proof-panel" aria-labelledby="proof-file">
+        <h1 id="proof-file" class="sr-only">Editor</h1>
+        <nav id="file-tabs" aria-label="Open files" hidden></nav>
+        <div id="gx-editor-actions" class="gx-editor-actions" hidden><button id="gx-return">Back to proof explorer</button><span id="gx-editor-location"></span><button id="gx-editor-note">Note on this connection</button><button id="gx-show-cursor">Show in Connections</button></div>
+        <div id="editor" class="editor-host"></div>
+        <div id="empty-editor" hidden><i data-icon="file"></i><h2>No file open</h2><div class="actions"><button id="empty-new">New file…</button><button id="empty-open">Open file…</button></div></div>
+        <section id="terminal-panel" hidden aria-label="Project terminal">
+          <div id="terminal-grip" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize terminal"></div>
+          <header class="pane-head"><strong>Terminal</strong><span id="terminal-name"></span><span id="terminal-status" role="status"></span>
+          <button type="button" class="tool" id="terminal-new" hidden>New session</button><button type="button" class="tool" id="terminal-end" hidden>End session</button><button type="button" class="tool" id="terminal-hide" title="Hide terminal" aria-label="Hide terminal">Hide</button></header>
+          <div id="terminal-screen"></div>
+        </section><footer class="selection-bar"><div class="selection-left"><span id="selection-label">Line 1</span><button type="button" class="tool" id="lean-fixes" title="Quick fixes from Lean (Ctrl+. or Command+.)" aria-haspopup="dialog" aria-controls="lean-action-box" aria-expanded="false">Quick fixes</button></div><section id="lean-action-box" role="dialog" aria-labelledby="lean-action-title" hidden><header><strong id="lean-action-title"></strong><button type="button" id="close-lean-actions" class="icon-button" aria-label="Close Lean suggestions">×</button></header><div id="lean-action-results"></div></section><div class="actions"><button id="follow" class="tool" hidden>Go to definition</button><button id="inspect" class="tool" aria-controls="inspect-pane">Inspect selection</button><button id="ask" class="tool" aria-controls="chat-pane"><i data-icon="chat"></i>Ask about selection</button></div></footer>
+      </section>
+      <div id="resize-side" class="splitter" role="separator" aria-orientation="horizontal" aria-label="Resize proof tools" aria-controls="side" tabindex="0"></div>
+      <aside class="panel side" id="side" aria-label="Proof tools">
+        <header class="side-head"><div class="tabs" role="tablist" aria-label="Proof tools">
+          <button id="tab-inspect" role="tab" aria-controls="inspect-pane" aria-selected="true">Infoview</button>
+          <button id="tab-verso" role="tab" aria-controls="verso-pane" aria-selected="false" tabindex="-1">Verso Preview</button>
+          <button id="tab-changes" role="tab" aria-controls="changes-pane" aria-selected="false" tabindex="-1">Changes</button>
+        </div><div class="dock-tools"><span id="state-origin"></span><button id="dock-toggle" class="icon-button" title="Dock to the right" aria-label="Dock to the right"><i data-icon="dock"></i></button><button id="close-side" class="icon-button" title="Close panel (Esc)" aria-label="Close panel">×</button></div></header>
+  <section class="side-pane" role="tabpanel" id="verso-pane" aria-labelledby="tab-verso" hidden>
+    <header class="pane-head"><button type="button" id="verso-back" hidden>Back</button><span id="verso-status" role="status"></span>
+      <button type="button" id="verso-local" hidden>Preview my edits</button><button type="button" id="verso-online" hidden>Published page</button>
+      <button type="button" id="verso-enable" hidden>Check in Lean</button><button type="button" id="verso-refresh" hidden>Refresh</button>
+      <button type="button" id="verso-expand" aria-pressed="false">Expand</button><a id="verso-browser" target="_blank" rel="noopener noreferrer" hidden>Open in browser ↗</a></header>
+    <div class="verso-options"><p id="verso-notice" role="status" hidden></p><button type="button" id="verso-offer" hidden></button><button type="button" id="verso-retry" hidden>Retry</button></div>
+    <details id="verso-details" hidden><summary>Build output</summary><pre id="verso-log"></pre></details>
+    <iframe id="verso-frame" title="Rendered Lean documentation" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+  </section>
+        <section id="inspect-pane" class="side-pane interactive-mode" role="tabpanel" aria-labelledby="tab-inspect">
+          <div id="infoview-modes" class="file-views" role="group" aria-label="Infoview display"><button id="widget-mode" aria-pressed="true"><img src="/lean-wordmark.svg" alt="Lean"> Infoview</button><button id="summary-mode" aria-pressed="false">Summary</button></div>
+          <section id="live-panel" class="live-panel" hidden aria-labelledby="live-title">
+          <header class="pane-head"><strong id="live-title" tabindex="-1">Lean setup</strong><button aria-label="Close Lean check" id="close-live" class="icon-button">×</button></header>
+          <small id="check-detail"></small><div id="saved-check" hidden></div><div id="live-frame"></div>
+        </section>
+          <div id="widget-area"><p id="widget-status" role="status"></p><button id="widget-check" hidden>Check in Lean</button><section id="widget-edit" hidden><strong id="widget-edit-title"></strong><pre id="widget-edit-text"></pre><div class="actions"><button id="widget-accept" type="button" class="primary">Apply to draft</button><button id="widget-dismiss" type="button">Dismiss</button></div></section><div id="widget-mount"></div></div>
+          <div id="info-content">
+            <div class="info-location"><span id="inspect-position"></span><span id="info-phase" role="status"></span></div>
+        
+            <div id="info-repairs"></div>
+            <section id="step-goals" aria-label="Goal at cursor"></section>
+            <section id="cursor-messages" hidden><h3>Messages at cursor</h3><div id="cursor-message-list"></div></section>
+            <details id="file-messages" hidden><summary id="all-message-label">All messages</summary><div id="file-message-list"></div></details>
+            <div class="info-extras">
+              <details id="statement-details"><summary><span id="statement-label">Theorem statement</span></summary><div id="statement-content"></div></details>
+              <details id="symbol-details" hidden><summary id="inspect-title">Symbol</summary><div id="card" class="card-body"></div></details>
+              <details id="step-tools"><summary>Proof tools</summary><div class="research-actions"><button type="button" id="explain-step">Explain this step</button><button type="button" id="project-uses">Find project uses</button><button type="button" id="try-variation">Try a variation</button><button type="button" id="copy-citation">Copy citation</button></div></details>
+            </div>
+          </div>
+          <section id="uses-view" hidden aria-label="Theorem references"><header class="refs-head"><button id="uses-back" class="tool" type="button">‹ Back</button><strong id="uses-title"></strong><button id="uses-close" class="tool" type="button" aria-label="Close references">×</button></header><div id="uses-body"></div></section>
+        </section>
+
+        <section id="changes-pane" class="side-pane" role="tabpanel" aria-labelledby="tab-changes" hidden><p class="eyeline" id="compare-base">Original source</p><div id="diff"></div></section>
+      </aside>
+    </div>
+    <footer class="statusbar"><div class="check-copy"><span class="status-dot" aria-hidden="true"></span><span id="check-status" role="status">Opening file…</span></div><button id="problems" class="text-action" hidden>Problems</button><span id="message" role="status"></span><a id="original-source" hidden>Source</a><span id="project-version"></span></footer>
+  </main>
+  <div id="nb-divider" role="separator" aria-label="Resize notebook" aria-orientation="vertical" tabindex="0"></div><section id="notebook" aria-label="Project notebook" hidden>
+    <header class="notebook-header"><div class="nb-wordmark"><i data-icon="book"></i><strong>Project notebook</strong><span id="nb-project"></span></div><div class="actions"><button id="nb-show-list" aria-expanded="false">Notes list</button><button id="nb-expand" aria-pressed="false">Expand</button><button id="notebook-close" class="icon-button" aria-label="Close notebook">×</button></div></header>
+    <div id="nb-attachment" hidden><span></span><select aria-label="Notebook entry for this reference"></select><button type="button">Attach</button></div>
+    <div class="notebook-workspace">
+      <aside class="nb-rail" aria-label="Notebook entries"><nav class="nb-nav" aria-label="Notebook sections"><button id="nb-notes" aria-pressed="true">Notes</button><button id="nb-outline" aria-pressed="false">Proof outline</button></nav>
+        <div class="nb-rail-tools"><button id="nb-new" class="primary">+ New note</button><input type="search" id="nb-filter" aria-label="Search notes" placeholder="Search notes"></div>
+        <div class="nb-list-heading"><span id="nb-count"></span><button id="nb-select">Select</button></div>
+        <div id="nb-list"></div><button id="nb-chat-selected" hidden>Add selected to chat</button>
+        <div class="nb-outline-actions" id="nb-outline-actions" hidden><button id="nb-verso">Open outline in Verso</button><button id="nb-clear">Delete outline</button></div>
+      </aside>
+      <section class="nb-desk"><div id="nb-empty"><i data-icon="book"></i><h2 id="nb-empty-title"></h2><p id="nb-empty-detail"></p><button class="primary" id="nb-start">Write a note</button></div>
+        <section id="nb-editor" aria-label="Note editor" hidden>
+          <div class="nb-actions"><select id="nb-kind" aria-label="Note type"><option>Note</option><option>Conjecture</option><option>Analogy</option><option>Attempt</option><option>Counterexample</option><option>Finding</option></select><span id="nb-step" hidden></span><span id="nb-saved" role="status"></span>
+          <button id="nb-write-chat">Write with Chat</button><button id="nb-blueprint">Add to Blueprint</button><button id="nb-chat">Add to chat</button><button id="nb-delete" class="nb-danger">Delete note</button></div>
+          <input id="nb-title" maxlength="240" aria-label="Title" placeholder="Untitled note" autocomplete="off">
+          <div class="nb-format"><nav class="nb-modes" aria-label="Editor view"><button id="nb-write" aria-pressed="true">Write</button><button id="nb-preview" aria-pressed="false">Preview</button><button id="nb-split" aria-pressed="false">Split</button></nav>
+            <div class="nb-insert"><button id="nb-math" title="Insert inline LaTeX">Inline math</button><button id="nb-equation" title="Insert a display equation">Equation</button><button id="nb-code" title="Insert a Lean code block">Lean block</button></div></div>
+          <div id="nb-pages"><textarea id="nb-text" spellcheck="false" aria-label="Note body" placeholder="Write an idea, work through a calculation, or paste a proof…"></textarea><div id="nb-writing" aria-label="Write note"></div><article id="nb-render" class="nb-render" aria-label="Rendered note" hidden></article></div>
+          <div class="nb-attachments"><div class="nb-link-head"><span></span><button id="nb-up" hidden>Move up</button><button id="nb-down" hidden>Move down</button></div>
+          <div id="nb-links"></div></div>
+        </section>
+        <div id="nb-feedback" hidden><span id="nb-status" role="status"></span><button id="nb-undo" hidden>Undo</button><button id="nb-retry" hidden>Retry save</button><button id="nb-recover" hidden>Keep both versions</button></div>
+      </section>
+    </div>
+  </section></div>
+<section id="atlas" aria-labelledby="atlas-title" hidden>
+    <aside class="explore-rail"><strong>Connections</strong>
+      <label for="atlas-project">Project</label><select id="atlas-project" title="Choose a project"><option value="local">Current project</option><optgroup label="Riemann Hypothesis"><option value="grh">Readable</option><option value="grh-compact">Compact</option><option value="riemann">Original · 17M</option></optgroup><option value="mathlib">Mathlib</option><option value="choose">Open a repository…</option></select>
+      <form id="atlas-repository" hidden><label for="atlas-address">GitHub repository URL</label><input id="atlas-address" type="url" required placeholder="https://github.com/owner/repo"><button type="submit">Open project</button><button type="button" id="atlas-repo-cancel">Cancel</button></form>
+      <canvas id="atlas-mini" width="180" height="98" aria-label="Project minimap"></canvas>
+    <nav aria-label="Project sections" id="atlas-nav"><button data-section="overview" aria-current="page">Overview</button><button data-section="modules">Module map</button><button data-section="areas">Areas of mathematics</button><button data-section="directories">Connection Graph</button><button data-section="explorer" hidden>Proof explorer</button></nav>
+      <div class="explore-tools"><button id="atlas-import">Open recording…</button><button id="atlas-record">Record editor file…</button><button id="atlas-close">Return to editor</button></div>
+    </aside>
+    <div id="atlas-scroll"><article class="explore-paper">
+      <section id="atlas-overview"><div class="explore-intro"><div><h1 id="atlas-title">Connections</h1><button id="atlas-rename" class="text-action">Rename locally</button><form id="atlas-title-form" hidden><input id="atlas-name" aria-label="Project title" required maxlength="240"><button>Save title</button><button id="atlas-cancel-name" type="button">Cancel</button></form><p id="atlas-description"></p><div id="atlas-entry"></div></div></div><dl id="atlas-stats"></dl></section>
+      <section id="atlas-modules"><h2>Module map</h2>
+        <div class="atlas-controls"><label>Size by <select id="atlas-size"></select></label><label>Colour by <select id="atlas-colour"><option value="field">Mathematical field</option><option value="directory">Directory</option><option value="dependents">Direct dependents</option></select></label><input id="atlas-query" type="search" placeholder="Highlight module names…" aria-label="Highlight module names"></div>
+        <div class="atlas-location"><nav id="atlas-breadcrumb" aria-label="Map directory"></nav><div class="atlas-map-tools"><button id="atlas-out" aria-label="Zoom out">−</button><button id="atlas-in" aria-label="Zoom in">+</button><button id="atlas-fit">Whole map</button></div></div><div id="atlas-legend"></div>
+        <div class="atlas-plot"><canvas id="atlas-map" tabindex="0" aria-label="Interactive module treemap. Plus and minus zoom. Home resets. Use module search to open a file by keyboard."></canvas><div id="atlas-tooltip" hidden></div></div>
+        <div class="atlas-highlight"><span id="atlas-highlight"></span><button id="atlas-clear" hidden>Clear highlight</button></div><div id="atlas-results"></div>
+        <details id="atlas-terms" open><summary>Mathematical terms in the source</summary><div></div></details>
+      </section>
+      <section id="atlas-areas"><h2>Areas of mathematics</h2>
+        <label id="atlas-overlap">Also in <select><option value="">Any field</option></select></label><div id="atlas-fields"></div></section>
+      <section id="atlas-directories"><h2>Connection Graph</h2><p class="atlas-caption" id="atlas-graph-caption"></p>
+        <div id="atlas-graph-tools"></div><div id="atlas-graph-layout"><div id="atlas-network"></div><aside id="atlas-edge-files" aria-label="Connection details"></aside></div></section>
+      <section id="atlas-explorer" hidden><h2>Proof explorer</h2><div id="atlas-explorer-body"></div></section>
+    </article></div>
+    <aside id="atlas-drawer" aria-label="Module inspector" hidden><div id="atlas-reader-title"></div><header><button id="atlas-back" disabled>Back</button><strong id="atlas-inspector-label">Module</strong><button id="atlas-dismiss" aria-label="Close module inspector">×</button></header><nav id="atlas-steps" aria-label="Reading controls"><button id="atlas-prev-file">Previous file</button><button id="atlas-file-toggle" type="button" aria-haspopup="dialog" aria-controls="atlas-file-picker" aria-expanded="false"><strong id="atlas-file">Module</strong><span aria-hidden="true">▾</span></button><section id="atlas-file-picker" role="dialog" aria-label="Project files" hidden><div class="file-picker-head"><input type="search" id="atlas-file-query" placeholder="Find a file…" aria-label="Find a project file" autocomplete="off"><button type="button" id="atlas-starred-only" aria-pressed="false">Starred</button></div><div id="atlas-file-list" aria-label="Files in reading order"><div id="atlas-file-rows"></div></div><div id="atlas-file-count" role="status"></div></section><button id="atlas-next-file">Next file</button><button id="atlas-next-decl">Next declaration</button><button id="atlas-resume-step" hidden>Resume reading</button><small id="atlas-progress"></small></nav><div id="atlas-module-summary"></div><nav class="inspector-tabs"><button id="atlas-show-overview" aria-pressed="true">Declarations</button><button id="atlas-show-source" aria-pressed="false">Source &amp; Infoview</button><button type="button" id="atlas-bookmark" hidden>Bookmark</button><button id="atlas-verso" hidden>Verso Preview</button><button id="atlas-edit" hidden>Open in editor</button></nav><div id="atlas-outline"></div><div id="atlas-reading" hidden><div id="atlas-source"></div><section class="atlas-info"><header><strong>Infoview</strong><span id="atlas-mode"></span></header><div id="atlas-inspect"></div></section></div></aside>
+    <aside id="atlas-note-dock" hidden aria-label="Notebook beside proof"></aside><footer><span id="atlas-status" role="status"></span><button id="atlas-stop" hidden>Cancel</button></footer><input id="atlas-pack" type="file" accept=".json" hidden>
+  </section>
+  <div id="bp-divider" role="separator" aria-label="Resize blueprint" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="76" tabindex="0" hidden></div>
+  <section id="blueprint-panel" aria-label="Blueprint" hidden>
+  <header class="bp-head"><h2>Blueprint</h2><span id="bp-project"></span>
+    <button id="bp-chat">Write with Chat</button><button id="bp-expand" aria-pressed="false">Maximize</button><button id="bp-close" class="icon-button" aria-label="Close blueprint" title="Close blueprint">×</button></header>
+  <div class="bp-toolbar"><select id="bp-file" aria-label="Blueprint chapter"></select><button id="bp-create">Create from template</button>
+    <button id="bp-save">Save</button><button id="bp-reload" hidden>Reload from disk</button><button id="bp-check">Build with Lean</button><button id="bp-stop" hidden>Stop build</button>
+    <select id="bp-view" aria-label="Blueprint preview"><option value="draft">Draft preview</option></select></div>
+  <div class="bp-layout-tabs file-views" role="group" aria-label="Blueprint layout"><button id="bp-read-tab" aria-pressed="true">Preview</button><button id="bp-write-tab" aria-pressed="false">Write</button><button id="bp-both-tab" aria-pressed="false">Both</button></div>
+  <div class="bp-body" data-view="read"><section id="bp-author"><label>Writing section <select id="bp-section"></select></label><textarea id="bp-source" spellcheck="false" aria-label="Blueprint chapter source"></textarea></section>
+    <section id="bp-reader" aria-label="Blueprint preview"></section></div>
+  <footer><span id="bp-status" role="status"></span><details id="bp-log" hidden><summary>Build output</summary><pre></pre></details></footer>
+</section>
+  </div>
+  <aside id="chat-dock" hidden aria-label="Chat"><div id="chat-grip" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Resize chat"></div><header class="chat-dock-head"><button id="chat-history-toggle" class="chat-icon" type="button" title="Chat history" aria-label="Chat history" aria-expanded="false" aria-controls="chat-history"><i data-icon="history"></i></button><strong id="chat-heading">Chat</strong><button id="chat-new" type="button" title="Start a new chat"><i data-icon="compose"></i>New chat</button><button id="chat-close" class="chat-icon" aria-label="Close chat">×</button></header>
+    <nav id="chat-history" aria-label="Project chat history" hidden><label class="chat-search"><i data-icon="search"></i><input id="chat-search" type="search" aria-label="Search chat history" placeholder="Search chats"></label><div id="chat-history-list"></div></nav>
+        <section id="chat-pane" class="chat-pane" aria-label="Conversation">
+          <div class="chat-location-head"><span id="chat-project"></span><strong id="chat-current-title"></strong><button type="button" id="chat-continue" hidden></button></div>
+          <p id="chat-history-status" role="status" hidden></p>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Conversation" aria-live="polite"><div id="chat-thread"></div></div>
+          <form id="chat-form" class="composer" novalidate>
+            <label class="sr-only" for="question">Message</label><textarea id="question" rows="1" maxlength="3000" placeholder="Ask about a proof or write Lean code…"></textarea>
+            <button id="detach-example" type="button" class="tool" hidden>Remove example ×</button><small id="target-hint" hidden></small>
+            <div class="composer-foot">
+              <button id="chat-context" type="button" class="tool context-chip" aria-expanded="false" aria-controls="context-preview" title="View attached Lean code"><i data-icon="selection"></i><span id="ask-anchor">Selection</span></button>
+              <button id="chat-preferences" type="button" class="tool" title="Assistant settings">ChatGPT</button>
+              <label id="chat-dest-label">Destination <select id="chat-destination" aria-label="Writing destination"><option value="">Lean editor / discussion</option></select></label>
+<select id="chat-intent" aria-label="Chat action" title="Choose how chat handles edits"><option value="auto">Auto</option><option value="ask">Ask only</option><option value="edit">Write or edit</option></select>
+              <button id="stop-reply" type="button" class="send-action" aria-label="Stop reply" title="Stop reply" hidden><i data-icon="stop"></i></button>
+              <button id="send" class="primary send-action" type="submit" aria-label="Send message" title="Send message (Enter)" disabled><i data-icon="send"></i></button>
+            </div>
+          </form>
+        </section>
+  </aside>
+  <div id="context-preview" role="region" aria-label="Attached Lean code" hidden><div class="context-head"><strong id="context-title"></strong><button id="close-context" class="icon-button" aria-label="Close attached code">×</button></div><pre id="ask-excerpt"></pre></div>
+  <dialog id="connections" aria-labelledby="map-title">
+    <header class="pane-head"><h2 id="map-title">Connections</h2><button id="map-close" class="icon-button" aria-label="Close connections">×</button></header>
+    <div class="map-bar"><nav><button id="map-proof" aria-pressed="true">Selected proof</button><button id="map-project" aria-pressed="false">Entire project</button></nav>
+
+      <input type="search" id="map-search" placeholder="Find in this view…" aria-label="Find in connections map"></div>
+    <div id="map-matches"></div><div class="map-work"><div id="map-canvas" aria-label="Dependency map"></div><div id="map-detail"></div></div>
+    <footer class="map-foot"><span id="map-status" role="status"></span><button id="map-open-project" hidden>Open project for analysis</button><button id="map-analyze-file" hidden>Analyze active file</button><button id="map-analyze" hidden>Analyze entire project</button><button id="map-cancel" hidden>Cancel</button></footer>
+  </dialog>
+  <dialog id="proof-browser" aria-labelledby="proof-browser-title">
+    <header class="pane-head"><h2 id="proof-browser-title">Library</h2><nav class="library-sections" aria-label="Library sections"><button id="browse-proofs" aria-pressed="true">Browse proofs</button><button id="catalog-books" type="button" aria-pressed="false">Books</button><button id="manage-repos" aria-pressed="false">Updates<span id="repo-count" hidden></span></button><button id="catalog-bookmarks" aria-pressed="false" type="button">Bookmarks</button></nav><button type="button" id="library-expand" aria-pressed="false">Maximize</button><button id="close-proof-browser" class="icon-button" aria-label="Close Library">×</button></header>
+    <form id="proof-search-form"><input id="proof-query" type="search" aria-label="Search Library" placeholder="Search projects, theorems, or mathematics" autocomplete="off"><select id="proof-collection" aria-label="Search collection"><option value="Indexed">All projects and theorems</option><optgroup label="Mathlib"><option value="">All mathlib proofs</option><option>Mathlib</option><option>Archive</option><option>Counterexamples</option></optgroup><optgroup label="Directories"><option value="Papers">Papers With Lean</option><option value="Community">Lean community projects</option><option value="Dependents">Mathlib dependents</option><option value="Packages">Lean packages (Reservoir)</option></optgroup><optgroup label="Search the web"><option value="Online">Online repositories</option></optgroup></select><button id="proof-submit" type="submit" hidden>Search online</button></form>
+    <div id="collection-context" hidden></div><button type="button" id="clear-repo-scope" hidden></button>
+    <div class="subject-tabs" id="proof-subjects" role="group" aria-label="Filter proofs by math subject"></div>
+    <section class="catalog-body"><div id="proof-results" aria-label="Search results"></div><article id="proof-detail" aria-label="Proof or package details" hidden></article></section>
+    <footer class="catalog-footer"><span id="proof-status" role="status"></span><button id="proof-prev" type="button" aria-label="Previous results">Previous</button><button id="proof-next" type="button" aria-label="Next results">Next</button></footer>
+    <section id="book-manager" class="library-page" aria-labelledby="books-heading" hidden><div class="repo-page">
+      <div class="repo-intro"><h2 id="books-heading">Books and documentation</h2></div>
+      <div class="repo-tools"><input id="book-filter" type="search" placeholder="Search books and projects" aria-label="Search published books and documentation"></div><div id="book-list"></div>
+    </div></section>
+    <section id="bookmark-manager" class="library-page" aria-labelledby="bookmarks-heading" hidden><div class="repo-page">
+      <div class="repo-intro"><h2 id="bookmarks-heading">Bookmarks</h2><button id="bookmark-folder-new" type="button">New folder</button></div>
+      <div class="repo-tools"><input id="bookmark-filter" type="search" placeholder="Search bookmarks" aria-label="Search bookmarks"><label>Folder <select id="bookmark-folders"></select></label></div>
+      <p id="bookmark-page-status" role="status"></p><div class="saved-layout"><div id="saved-list"></div><article id="saved-detail" aria-label="Bookmark details" hidden></article></div>
+    </div></section>
+    <section id="repo-manager" aria-labelledby="repo-heading" hidden>
+      <div class="repo-page"><div class="repo-intro"><div><h2 id="repo-heading">Library updates</h2><p id="repo-caption">Review new proofs from the sources you follow.</p></div>
+        <button type="button" class="primary" id="repo-check">Check for updates</button></div>
+      <nav class="source-tabs" aria-label="Source views"><button id="repo-updates" aria-pressed="true">Available updates</button><button id="repo-following" aria-pressed="false">Following</button><button id="repo-discover" aria-pressed="false">Find sources</button></nav>
+      <div class="repo-tools"><input id="repo-filter" type="search" placeholder="Search sources by name" aria-label="Filter sources" hidden><button id="repo-custom" hidden>Add repository URL</button><button id="repo-apply" class="primary" hidden>Update selected</button></div>
+      <form id="repo-follow-form" hidden><label for="repo-address">Repository URL</label><div><input type="url" required id="repo-address" placeholder="https://github.com/owner/repository"><button>Follow source</button></div></form>
+      <p id="repo-status" role="status"></p><div id="repo-list"></div></div>
+    </section>
+  </dialog>
+  <dialog id="rename-source" aria-labelledby="rename-heading"><form><h2 id="rename-heading">Rename file</h2><label>New filename<input id="rename-name" required></label><p>Imports that use the old module name may need editing.</p><div class="actions"><button type="button" id="rename-cancel">Cancel</button><button type="submit" class="primary">Rename</button></div></form></dialog>
+  <dialog id="bookmark-dialog" aria-labelledby="bookmark-title"><header class="pane-head"><h2 id="bookmark-title">Bookmarks</h2><button id="close-bookmarks" class="icon-button" aria-label="Close bookmarks">×</button></header><div id="bookmark-body"></div><p id="bookmark-status" role="status"></p></dialog>
+  <dialog id="expression-dialog" aria-labelledby="expression-name"><header class="pane-head"><h2 id="expression-name">Lean expression</h2><button id="close-expression" class="icon-button" aria-label="Close expression">×</button></header><pre id="expression-value" class="math"></pre></dialog>
+  <dialog id="citation-dialog" aria-labelledby="citation-title"><header class="pane-head"><h2 id="citation-title">Source citation</h2><button id="close-citation" class="icon-button" aria-label="Close citation">×</button></header><textarea readonly id="citation-value" aria-label="Citation to copy"></textarea></dialog>
+
+  <dialog id="reference-dialog" aria-label="Lean reference">
+    <button id="close-reference" class="icon-button" aria-label="Close Lean reference" title="Back to editor (Esc)">×</button>
+    <iframe id="reference-frame" title="Lean language reference"></iframe>
+  </dialog>
+  <dialog id="create-project" aria-labelledby="create-title"><form id="create-form">
+    <h2 id="create-title">New Lean project</h2><label>Project name<input id="new-name" required maxlength="100" autocomplete="off" placeholder="MyProofs"></label>
+    <p id="create-note" class="subtle">Choose where to create the project folder.</p>
+    <div class="actions"><button id="cancel-create" type="button">Cancel</button><button id="confirm-create" class="primary" type="submit">Choose location…</button></div>
+  </form></dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header class="pane-head"><h2 id="settings-title">Settings</h2><button id="settings-close" aria-label="Close settings" class="icon-button">×</button></header>
+    <nav class="settings-tabs" aria-label="Settings sections"><button data-page="appearance" aria-pressed="true">Appearance</button><button data-page="assistant" aria-pressed="false">Assistant</button><button data-page="shortcuts" aria-pressed="false">Shortcuts</button><button data-page="workspace" aria-pressed="false">Workspace</button><button data-page="storage" aria-pressed="false">Storage</button></nav>
+    <section data-view="appearance"><label>Theme<select id="palette"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Editor font size <span class="range-row"><input id="font-size" type="range" min="11" max="28" step="1"><output id="font-value" for="font-size"></output></span></label>
+      <label>Proof tools<select id="dock-position"><option value="bottom">Below the editor</option><option value="right">Right of the editor</option></select></label>
+      <label class="check-setting"><input id="suggestions" type="checkbox"> Show completions, argument hints and Lean quick fixes while typing</label>
+      <button id="reset-layout">Reset panel sizes</button>
+    </section>
+    <section data-view="assistant" hidden>
+      <label>Answer source<select id="chat-mode"><option value="plan">ChatGPT</option><option value="gemini">Gemini (Google Antigravity)</option><option value="local">Local model (Ollama)</option></select></label>
+      <div id="assistant-settings"><div class="account-actions"><span id="account-state" aria-live="polite"></span><button id="gemini-setup" hidden>Install Antigravity CLI ↗</button><button id="connect">Continue with ChatGPT</button><button id="switch-account" hidden>Use another account</button><button id="disconnect" hidden>Sign out</button></div>
+        <div id="model-options" class="model-options" hidden><label>Model<select id="model"></select></label><label>Reasoning effort<select id="effort"></select></label></div>
+        <div id="usage-controls" class="usage-controls" hidden><details id="usage-pop"><summary><span id="usage-ring" class="usage-ring"></span><span id="usage-label">Usage</span></summary><div id="usage-detail"></div></details><button id="manage-usage" class="text-action">Manage usage ↗</button></div>
+        <button id="refresh-models" class="text-action">Refresh connection</button><small id="account-detail" role="status"></small>
+      </div><p id="mode-note" class="subtle"></p>
+    </section>
+    <section data-view="shortcuts" hidden><h3>Keyboard shortcuts</h3><div id="shortcut-list"></div><p id="shortcut-status" role="status"></p><button id="shortcut-reset" type="button">Restore defaults</button></section>
+    <section data-view="storage" hidden><h3>Reading cache</h3><p id="reading-cache-size" role="status"></p><button type="button" id="clear-reading-cache">Clear reading cache</button><h3>Downloaded projects</h3><p id="reading-project-size" role="status"></p><button type="button" id="measure-reading-projects">Measure project storage</button></section>
+    <section data-view="workspace" hidden><h3>Package locations</h3><div id="bundle-info"></div></section>
+  </dialog>
+  <noscript>The editor requires JavaScript.</noscript>
+</body></html>

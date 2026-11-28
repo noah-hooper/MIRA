@@ -1,0 +1,12 @@
+{
+  "title": "Cauchy–Schwarz inequality",
+  "filename": "Defs.lean",
+  "firstLine": 355,
+  "source": "theorem inner_mul_inner_self_le (x y : F) : ‖⟪x, y⟫‖ * ‖⟪y, x⟫‖ ≤ re ⟪x, x⟫ * re ⟪y, y⟫ := by\n  suffices discrim (normSqF x) (2 * ‖⟪x, y⟫_𝕜‖) (normSqF y) ≤ 0 by\n    rw [norm_inner_symm y x]\n    rw [discrim, normSq, normSq, sq] at this\n    linarith\n  refine discrim_le_zero fun t ↦ ?_\n  by_cases hzero : ⟪x, y⟫ = 0\n  · simp only [← sq, hzero, norm_zero, mul_zero, zero_mul, add_zero]\n    obtain ⟨hx, hy⟩ : (0 ≤ normSqF x ∧ 0 ≤ normSqF y) := ⟨inner_self_nonneg, inner_self_nonneg⟩\n    positivity\n  · have hzero' : ‖⟪x, y⟫‖ ≠ 0 := norm_ne_zero_iff.2 hzero\n    convert cauchy_schwarz_aux' (𝕜 := 𝕜) (⟪x, y⟫ • x) y (t / ‖⟪x, y⟫‖) using 3\n    · field_simp\n      rw [normSq, normSq, inner_smul_right, inner_smul_left, ← mul_assoc _ _ ⟪x, x⟫,\n        mul_conj]\n      rw [← ofReal_pow, re_ofReal_mul]\n      ring\n    · field_simp\n      rw [inner_smul_left, mul_comm _ ⟪x, y⟫_𝕜, mul_conj, ← ofReal_pow, ofReal_re]\n      ring",
+  "prefix": "import Mathlib.Analysis.InnerProductSpace.Defs\n\nnoncomputable section\n\nopen RCLike Real\nopen scoped InnerProductSpace\nnamespace InnerProductSpace.Core\nnamespace ProofLens\n\nvariable {𝕜 F : Type*} [RCLike 𝕜] [AddCommGroup F] [Module 𝕜 F]\nvariable [c : PreInnerProductSpace.Core 𝕜 F]\nattribute [local instance] InnerProductSpace.Core.toPreInner'\nlocal notation \"⟪\" x \", \" y \"⟫\" => inner 𝕜 x y\nlocal notation \"normSqF\" => @InnerProductSpace.Core.normSq 𝕜 F _ _ _ _\n\n",
+  "suffix": "\n\nend ProofLens\nend InnerProductSpace.Core\n",
+  "project": "mathlib-stable",
+  "version": "4.36.0",
+  "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "path": "Mathlib/Analysis/InnerProductSpace/Defs.lean"
+}

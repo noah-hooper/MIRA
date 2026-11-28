@@ -1,0 +1,10 @@
+GRH proof explorer
+
+The declaration indexes, nested graph layouts, and source occurrence data
+for the compact and readable GRH editions come from Andrew V. Sutherland's
+GRH proof explorer at https://math.mit.edu/~drew/grhexplorer/ .
+MIRA provides its own map, rendering, navigation, and editor integration.
+
+Both indexes accompany the Lean sources in lsernau/grh-lean at revision
+72fead102f663d5c7a407964a13dc0cf9d977207.
+The attribution and license for each source edition accompany this notice.

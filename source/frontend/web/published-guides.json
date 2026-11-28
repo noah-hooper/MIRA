@@ -1,0 +1,18 @@
+{
+  "leanprover-community/logic_and_proof": {"title":"Logic and Proof","label":"Textbook · Lean 3","url":"https://leanprover-community.github.io/logic_and_proof/"},
+  "leanprover-community/physlib": {"title":"Physlib","label":"Companion book","url":"https://jstoobysmith.github.io/PhyslibVerso/","format":"verso","roots":["Physlib","PhyslibAlpha","QuantumInfo"]},
+  "google-deepmind/formal-conjectures": {"title":"Formal Conjectures","label":"Module index","url":"https://google-deepmind.github.io/formal-conjectures/modules/","format":"verso","base":"https://google-deepmind.github.io/formal-conjectures/src/","roots":["FormalConjectures","FormalConjecturesForMathlib","FormalConjecturesUtil","FormalConjecturesTest"]},
+  "teorth/analysis": {"title":"Analysis","label":"Companion book","url":"https://teorth.github.io/analysis/","format":"verso","roots":["Analysis"]},
+  "leanprover-community/mathlib4": {"title":"Mathlib documentation","label":"Module index","url":"https://leanprover-community.github.io/mathlib4_docs/","format":"module-docs","roots":["Mathlib"]},
+  "leanprover-community/mathematics_in_lean": {"title":"Mathematics in Lean","label":"Companion book","url":"https://leanprover-community.github.io/mathematics_in_lean/","format":"mil"},
+  "avigad/mathematics_in_lean": {"title":"Mathematics in Lean","label":"Companion book","url":"https://leanprover-community.github.io/mathematics_in_lean/","format":"mil"},
+  "lecopivo/scilean": {"title":"Scientific Computing in Lean","label":"Companion book","url":"https://lecopivo.github.io/scientific-computing-lean/"},
+  "a2435191/lean-logic-formalization": {"title":"Mathematical Logic · Fall 2007","label":"Lecture notes","url":"https://www.karlin.mff.cuni.cz/~krajicek/vddries.pdf"},
+  "imperialcollegelondon/flt": {"title":"Fermat’s Last Theorem","label":"Blueprint","url":"https://imperialcollegelondon.github.io/FLT/blueprint/"},
+  "leanprover-community/flt-regular": {"title":"Fermat’s Last Theorem for regular primes","label":"Blueprint","url":"https://leanprover-community.github.io/flt-regular/blueprint/"},
+  "alexkontorovich/primenumbertheoremand": {"title":"Prime Number Theorem and…","label":"Blueprint","url":"https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/"},
+  "teorth/pfr": {"title":"Polynomial Freiman–Ruzsa conjecture","label":"Blueprint","url":"https://teorth.github.io/pfr/blueprint/"},
+  "teorth/equational_theories": {"title":"Equational Theories","label":"Blueprint","url":"https://teorth.github.io/equational_theories/blueprint/"},
+  "verified-zkevm/arklib": {"title":"ArkLib","label":"Blueprint","url":"https://verified-zkevm.github.io/ArkLib/blueprint/"},
+  "taucetiproject/tauceti": {"title":"Tau Ceti roadmaps","label":"Project roadmap","url":"https://taucetiproject.org/structure.html"}
+}
